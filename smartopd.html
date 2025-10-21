@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart-OPD | Out Patient Registration System</title>
+  <link rel="stylesheet" href="opd.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <img src="smart.png" alt="Logo" class="logo">
+    <h1>Smart-OPD (Out Patient Registration System)</h1>
+    <button id="modeToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <!-- Navbar -->
+  <nav>
+     <a href="#" id="homeBtn">Home</a>
+    <a href="register.html" target="_blank">Registration</a>
+    <a href="#hospitals">Our Hospital</a>
+    <a href="#medical">Near Medical</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Smart Healthcare, Smarter Registration</h2>
+      <p>Register easily, find nearby hospitals, and get emergency support instantly.</p>
+      <a href="register.html" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search">
+    <h2>Find a Doctor or Hospital</h2>
+    <section id="hospitals">
+  <h2>Nearby Hospitals</h2>
+  <div class="search">
+    <input type="text" id="searchBox" placeholder="Search hospital name...">
+    <button onclick="searchHospital()">Search</button>
+  </div>
+
+  <ul id="hospitalList">
+    <li>Apollo Hospital</li>
+    <li>AIIMS Patna</li>
+    <li>Fortis Hospital</li>
+    <li>Max Healthcare</li>
+    <li>City Hospital</li>
+    <li>Sunrise Medical Center</li>
+  </ul>
+</section>
+
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-box">
+      <i class="fas fa-hospital"></i>
+      <h3>50+</h3>
+      <p>Partner Hospitals</p>
+    </div>
+    <div class="stat-box">
+      <i class="fas fa-user-md"></i>
+      <h3>200+</h3>
+      <p>Doctors Registered</p>
+    </div>
+    <div class="stat-box">
+      <i class="fas fa-users"></i>
+      <h3>5000+</h3>
+      <p>Patients Served</p>
+    </div>
+  </section>
+
+  <!-- Why Use Smart OPD -->
+  <section class="container">
+    <h2>Why We Use Smart OPD ?</h2>
+    <hr>
+    <h3>1. Time Saving</h3>
+    <ul>
+      <li>No long queues — register online.</li>
+      <li>Appointments done quickly.</li>
+    </ul>
+
+    <h3>2. Easy Access to Information</h3>
+    <ul>
+      <li>View doctors, specializations, and availability.</li>
+      <li>Find nearby hospitals easily.</li>
+    </ul>
+
+    <h3>3. Better Patient Experience</h3>
+    <ul>
+      <li>Quick access to emergency services.</li>
+      <li>Improved hospital management experience.</li>
+    </ul>
+
+    <h3>4. Emergency Support</h3>
+    <ul>
+      <li>Instant emergency contacts and ambulance details.</li>
+      <li>Quick help when needed the most.</li>
+    </ul>
+  </section>
+
+  <!-- Emergency Popup -->
+  <section class="emergency">
+    <h2>Need Emergency Help?</h2>
+    <button onclick="showEmergency()">Show Emergency Numbers</button>
+  </section>
+
+  <!-- Google Map -->
+  <section id="hospitals">
+    <h2>Nearby Hospitals</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18..." 
+            width="80%" height="350" style="border:0;" allowfullscreen=""></iframe>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Smart-OPD | Designed by Abhijeet Kumar Singh</p>
+    <div class="social">
+      <a href="https://github.com/abhijeetkumsingh" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/abhijeet-kumar-singh-278070235/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+<script>
+  // 🚨 Emergency Popup
+  function showEmergency() {
+    alert("🚑 Emergency Numbers:\n\nAmbulance: 102\nCity Hospital: +91 9876543210\nEmergency Helpline: 112");
+  }
+
+  // 🩺 Search Function 
+  function searchFunction() {
+    const query = document.getElementById("searchBox").value.trim();
+    if (query === "") {
+      alert("Please enter a hospital or doctor name to search!");
+      return;
+    }
+    alert("Searching for: " + query);
+  }
+
+  //Dark Mode Toggle
+  const toggleBtn = document.getElementById("modeToggle");
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    toggleBtn.innerHTML = document.body.classList.contains("dark")
+      ? '<i class="fas fa-sun"></i>'
+      : '<i class="fas fa-moon"></i>';
+  });
+
+  //Smooth Scroll for Home Button
+  document.getElementById("homeBtn").addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelector(".hero").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+</script>
+
+</body>
+</html>
